@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const Maximalism: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/maximalism')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   const headingStyle = { fontFamily: "'Lobster', cursive" };
 
   return (
@@ -29,7 +42,7 @@ const Maximalism: React.FC = () => {
             <div className="p-4 bg-yellow-700/80 text-white border-2 border-yellow-900">
               <h3 className="text-2xl mb-2" style={headingStyle}>Bold UI</h3>
               <p className="font-serif text-sm mb-4">Every element is an opportunity for decoration.</p>
-              <button className="w-full bg-rose-800 text-amber-100 font-bold py-3 px-4 border-2 border-rose-900 hover:bg-rose-700">
+              <button className="w-full bg-rose-800 text-amber-100 font-bold py-3 px-4 border-2 border-rose-900 transition-all hover:bg-rose-700 hover:scale-105">
                 DISCOVER
               </button>
             </div>

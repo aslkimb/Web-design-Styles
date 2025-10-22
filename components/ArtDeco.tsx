@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const ArtDeco: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/art-deco')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   const headingStyle = { fontFamily: "'Cinzel Decorative', cursive" };
 
   const SunburstBackground = () => (
@@ -31,10 +44,10 @@ const ArtDeco: React.FC = () => {
               Interfaces are built on strong lines and repeating patterns like chevrons and zig-zags.
             </p>
             <div className="space-y-4 pt-2">
-              <button className="w-full bg-transparent text-yellow-400 font-bold py-3 px-4 border-2 border-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors">
+              <button className="w-full bg-transparent text-yellow-400 font-bold py-3 px-4 border-2 border-yellow-400 transition-all hover:bg-yellow-400 hover:text-black hover:scale-105">
                 ENTER THE SPEAKEASY
               </button>
-              <button className="w-full bg-yellow-500 text-black font-bold py-3 px-4 hover:bg-yellow-400 transition-colors">
+              <button className="w-full bg-yellow-500 text-black font-bold py-3 px-4 transition-all hover:bg-yellow-400 hover:scale-105">
                 SUBMIT
               </button>
             </div>

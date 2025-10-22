@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const Postmodernism: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/postmodernism')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   return (
     <div className="w-full min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-teal-200 overflow-hidden" style={{ backgroundImage: "url('https://www.transparenttextures.com/patterns/subtle-zebra-3d.png')" }}>
       <div className="relative max-w-4xl mx-auto">
@@ -20,7 +33,7 @@ const Postmodernism: React.FC = () => {
             <p className="text-black mb-4">
               Function follows form. Elements are decorative, using bright colors and geometric shapes in unconventional ways.
             </p>
-            <button className="bg-yellow-300 text-black font-bold py-2 px-6 border-2 border-black">
+            <button className="bg-yellow-300 text-black font-bold py-2 px-6 border-2 border-black transition-all hover:bg-blue-500 hover:rotate-3">
               Button!
             </button>
           </div>

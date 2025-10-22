@@ -1,8 +1,20 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const Neomorphism: React.FC = () => {
   const [isPressed, setIsPressed] = useState(false);
+
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/neomorphism')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
   
   const bgColor = 'bg-slate-200';
   const raisedShadow = 'shadow-[9px_9px_16px_#c7cedb,_-9px_-9px_16px_#ffffff]';
@@ -28,18 +40,18 @@ const Neomorphism: React.FC = () => {
           <div className="space-y-8">
             <h3 className="text-2xl font-bold text-center text-slate-800">Interactive Elements</h3>
             <div className="flex justify-center items-center space-x-6">
-              <button className={`p-4 rounded-full transition-all duration-200 ${raisedShadow} active:${insetShadow}`}>
+              <button className={`p-4 rounded-full transition-all duration-200 ${raisedShadow} hover:scale-105 active:${insetShadow}`}>
                 <Icon path="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </button>
               <button
                 onMouseDown={() => setIsPressed(true)}
                 onMouseUp={() => setIsPressed(false)}
                 onMouseLeave={() => setIsPressed(false)}
-                className={`px-8 py-4 rounded-xl font-bold text-slate-600 transition-all duration-200 ${isPressed ? insetShadow : raisedShadow}`}
+                className={`px-8 py-4 rounded-xl font-bold text-slate-600 transition-all duration-200 ${isPressed ? insetShadow : raisedShadow} hover:scale-105`}
               >
                 Click Me
               </button>
-               <button className={`p-4 rounded-full transition-all duration-200 ${raisedShadow} active:${insetShadow}`}>
+               <button className={`p-4 rounded-full transition-all duration-200 ${raisedShadow} hover:scale-105 active:${insetShadow}`}>
                 <Icon path="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
               </button>
             </div>

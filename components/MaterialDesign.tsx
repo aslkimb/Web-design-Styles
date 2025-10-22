@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const MaterialDesign: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/material')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   return (
     <div className="w-full min-h-screen bg-gray-100 py-12 px-4 sm:px-6 lg:px-8 font-[Roboto,sans-serif]">
       <div className="relative max-w-4xl mx-auto">
@@ -42,7 +55,7 @@ const MaterialDesign: React.FC = () => {
                 </div>
               </div>
             </div>
-             <button className="w-full bg-indigo-600 text-white font-medium py-3 px-4 rounded-md shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all">
+             <button className="w-full bg-indigo-600 text-white font-medium py-3 px-4 rounded-md shadow-lg hover:bg-indigo-700 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all">
                 Submit
               </button>
           </div>

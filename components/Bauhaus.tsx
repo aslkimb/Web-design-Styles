@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const Bauhaus: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/bauhaus')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   return (
     <div className="w-full min-h-screen bg-stone-100 py-12 px-4 sm:px-6 lg:px-8 font-['Montserrat',_sans-serif]">
       <div className="max-w-4xl mx-auto">
@@ -24,7 +37,7 @@ const Bauhaus: React.FC = () => {
             <p className="text-center text-gray-600">
               Objects are stripped to their basic elements. The design is clean, industrial, and without ornamentation.
             </p>
-            <button className="w-full bg-black text-white font-bold uppercase py-4 tracking-widest hover:bg-gray-800">
+            <button className="w-full bg-black text-white font-bold uppercase py-4 tracking-widest transition-all hover:bg-gray-800 hover:scale-105">
               Submit
             </button>
             <input 

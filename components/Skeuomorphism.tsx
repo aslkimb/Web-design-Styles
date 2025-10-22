@@ -1,7 +1,20 @@
-import React, { useState } from 'react';
+
+import React, { useState, useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const Skeuomorphism: React.FC = () => {
   const [toggleOn, setToggleOn] = useState(false);
+
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/skeuomorphism')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
 
   return (
     <div 
@@ -20,7 +33,7 @@ const Skeuomorphism: React.FC = () => {
           <div className="space-y-8 flex flex-col items-center">
             <h3 className="text-2xl font-bold text-[#4a3a2a]">Realistic Controls</h3>
             <button 
-              className="px-8 py-4 text-xl font-bold text-white bg-gradient-to-b from-red-600 to-red-800 rounded-full border-2 border-red-900 shadow-[0_5px_10px_rgba(0,0,0,0.4),inset_0_2px_1px_rgba(255,255,255,0.4)] active:shadow-[inset_0_4px_8px_rgba(0,0,0,0.6)] active:from-red-700 active:to-red-900"
+              className="px-8 py-4 text-xl font-bold text-white bg-gradient-to-b from-red-600 to-red-800 rounded-full border-2 border-red-900 shadow-[0_5px_10px_rgba(0,0,0,0.4),inset_0_2px_1px_rgba(255,255,255,0.4)] transition-transform hover:-translate-y-0.5 active:shadow-[inset_0_4px_8px_rgba(0,0,0,0.6)] active:from-red-700 active:to-red-900 active:translate-y-0"
             >
               Push Me
             </button>

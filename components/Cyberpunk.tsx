@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const Cyberpunk: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/cyberpunk')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   return (
     <div className="relative w-full min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-black font-['Roboto_Mono',_monospace] text-cyan-300 overflow-hidden">
       <style>{`
@@ -51,7 +64,7 @@ const Cyberpunk: React.FC = () => {
                 <p><span className="text-green-400">&gt; NEURAL_LINK:</span> STABLE</p>
                 <p><span className="text-green-400">&gt; KAIROS_V3.1:</span> ONLINE</p>
                 <p><span className="text-yellow-400">&gt; WARNING:</span> Unidentified signal detected.</p>
-                <button className="w-full bg-cyan-400/80 text-black font-bold py-2 px-4 mt-2 hud-border border-2 border-cyan-200 hover:bg-cyan-300" style={{ textShadow: 'none' }}>
+                <button className="w-full bg-cyan-400/80 text-black font-bold py-2 px-4 mt-2 hud-border border-2 border-cyan-200 transition-all hover:bg-cyan-300 hover:brightness-125" style={{ textShadow: 'none' }}>
                   [ ENGAGE ]
                 </button>
             </div>

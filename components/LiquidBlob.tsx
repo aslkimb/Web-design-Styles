@@ -1,5 +1,7 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const Blob = ({ className, path }: { className: string, path: string }) => (
   <div className={`absolute ${className}`}>
@@ -10,6 +12,16 @@ const Blob = ({ className, path }: { className: string, path: string }) => (
 );
 
 const LiquidBlob: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/liquid-blob')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   return (
     <div className="relative w-full min-h-screen bg-rose-50 py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <Blob
@@ -41,7 +53,7 @@ const LiquidBlob: React.FC = () => {
           <div className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 space-y-4">
              <h3 className="text-2xl font-bold text-center text-gray-800">Dynamic UI</h3>
              <p className="text-center text-gray-600">Forms and buttons can also adopt these soft, inviting shapes.</p>
-             <input type="text" placeholder="Your name" className="w-full bg-gray-100 border-2 border-transparent focus:border-purple-400 rounded-full px-5 py-3 text-gray-700 focus:outline-none transition-all" />
+             <input type="text" placeholder="Your name" className="w-full bg-gray-100 border-2 border-transparent focus:border-purple-400 rounded-full px-5 py-3 text-gray-700 focus:outline-none transition-all hover:scale-[1.02]" />
              <button className="w-full bg-teal-400 text-white font-bold py-3 px-6 rounded-full transition-all hover:bg-teal-500 hover:shadow-lg">
                 Subscribe
              </button>

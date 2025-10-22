@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const ArtNouveau: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/art-nouveau')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   const headingStyle = { fontFamily: "'Yeseva One', cursive" };
 
   const Flourish = ({ className }: { className?: string }) => (
@@ -31,7 +44,7 @@ const ArtNouveau: React.FC = () => {
             <p className="text-stone-700 leading-relaxed">
               Rejecting rigid lines, this style uses asymmetrical "whiplash" curves to create a sense of movement and life. Elements feel handcrafted and integrated.
             </p>
-            <button className="bg-emerald-800 text-white font-bold py-2 px-8 rounded-full transition-colors hover:bg-emerald-700 mt-2">
+            <button className="bg-emerald-800 text-white font-bold py-2 px-8 rounded-full transition-all hover:bg-emerald-700 hover:scale-105 mt-2">
               Explore
             </button>
           </div>

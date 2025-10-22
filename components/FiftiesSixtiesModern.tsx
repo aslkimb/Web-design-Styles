@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const FiftiesSixtiesModern: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/50s-60s-modern')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   const headingStyle = { fontFamily: "'Righteous', cursive" };
 
   return (
@@ -23,10 +36,10 @@ const FiftiesSixtiesModern: React.FC = () => {
               Interfaces borrow from Googie architecture and car design, with swooping lines and a sense of motion.
             </p>
             <div className="space-y-4">
-              <button className="w-full bg-pink-500 text-white font-bold py-3 px-4 rounded-full shadow-lg hover:bg-pink-600">
+              <button className="w-full bg-pink-500 text-white font-bold py-3 px-4 rounded-full shadow-lg transition-transform hover:bg-pink-600 hover:scale-105">
                 Play Song
               </button>
-               <button className="w-full bg-teal-400 text-white font-bold py-3 px-4 rounded-full shadow-lg hover:bg-teal-500">
+               <button className="w-full bg-teal-400 text-white font-bold py-3 px-4 rounded-full shadow-lg transition-transform hover:bg-teal-500 hover:scale-105">
                 Next Track
               </button>
             </div>

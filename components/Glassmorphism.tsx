@@ -1,7 +1,19 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const Glassmorphism: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/glassmorphism')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   return (
     <div className="relative w-full min-h-screen py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div className="absolute inset-0 bg-[url('https://picsum.photos/id/12/1600/1200')] bg-cover bg-center filter blur-sm scale-110"></div>
@@ -34,8 +46,8 @@ const Glassmorphism: React.FC = () => {
                 
                  <div className="bg-white/20 backdrop-blur-xl rounded-2xl border border-white/30 p-6 shadow-lg">
                     <h3 className="text-2xl font-bold text-center text-white mb-4">Login Form</h3>
-                    <input type="email" placeholder="Email" className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white/50 mb-4" />
-                    <input type="password" placeholder="Password" className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white/50 mb-4" />
+                    <input type="email" placeholder="Email" className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white/50 mb-4 transition-transform hover:scale-[1.02]" />
+                    <input type="password" placeholder="Password" className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white/50 mb-4 transition-transform hover:scale-[1.02]" />
                     <button className="w-full bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold py-2 px-4 rounded-lg transition-all hover:shadow-xl hover:scale-105">
                       Sign In
                     </button>

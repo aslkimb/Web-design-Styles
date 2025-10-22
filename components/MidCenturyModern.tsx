@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const MidCenturyModern: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/mid-century-modern')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   const fontStyle = { fontFamily: "'Poppins', sans-serif" };
 
   return (
@@ -21,10 +34,10 @@ const MidCenturyModern: React.FC = () => {
               <input type="text" id="mcm-search" className="mt-1 block w-full px-4 py-3 bg-gray-100 border-2 border-transparent focus:border-[#d9a443] focus:outline-none rounded-md" />
             </div>
             <div className="flex space-x-4">
-              <button className="flex-1 bg-[#d9a443] text-white font-bold py-3 px-4 rounded-md transition-colors hover:bg-[#c2913a]">
+              <button className="flex-1 bg-[#d9a443] text-white font-bold py-3 px-4 rounded-md transition-all hover:bg-[#c2913a] hover:-translate-y-1">
                 Submit
               </button>
-              <button className="flex-1 bg-transparent text-[#5a5a5a] font-bold py-3 px-4 border-2 border-[#5a5a5a] rounded-md transition-colors hover:bg-[#5a5a5a] hover:text-white">
+              <button className="flex-1 bg-transparent text-[#5a5a5a] font-bold py-3 px-4 border-2 border-[#5a5a5a] rounded-md transition-all hover:bg-[#5a5a5a] hover:text-white hover:-translate-y-1">
                 Cancel
               </button>
             </div>

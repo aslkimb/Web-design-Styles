@@ -1,6 +1,19 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
 
 const NeoBrutalism: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+  const thisTheme = DESIGN_STYLE_GROUPS.flatMap(g => g.styles).find(s => s.path === '/neo-brutalism')?.navTheme;
+
+  useEffect(() => {
+    if (thisTheme) {
+      setTheme(thisTheme);
+    }
+    return () => setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme, thisTheme]);
+
   const brutalistStyle = "border-2 border-black";
   const brutalistShadow = "shadow-[4px_4px_0px_#000000]";
   const brutalistShadowHover = "hover:shadow-[6px_6px_0px_#000000]";
@@ -35,7 +48,7 @@ const NeoBrutalism: React.FC = () => {
             <div className={`bg-green-400 p-4 ${brutalistStyle} ${brutalistShadow}`}>
               <div className="flex justify-between items-center">
                 <p className="font-bold">NOTIFICATION</p>
-                <button className="font-bold text-xl">X</button>
+                <button className="font-bold text-xl transition-colors hover:bg-red-500 hover:text-white px-2">X</button>
               </div>
             </div>
           </div>

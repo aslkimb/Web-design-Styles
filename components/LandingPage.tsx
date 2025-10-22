@@ -1,7 +1,15 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { DESIGN_STYLE_GROUPS, DEFAULT_NAV_THEME } from '../constants';
+import { useNavbarTheme } from '../contexts/NavbarThemeContext';
 
 const LandingPage: React.FC = () => {
+  const { setTheme } = useNavbarTheme();
+
+  useEffect(() => {
+    setTheme(DEFAULT_NAV_THEME);
+  }, [setTheme]);
+
   return (
     <div className="relative w-full min-h-screen py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* --- Styles & Background --- */}
@@ -50,28 +58,52 @@ const LandingPage: React.FC = () => {
       <div className="absolute bottom-1/3 right-10 w-56 h-32 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 animate-float [animation-delay:-4s] hidden md:block"></div>
       <div className="absolute top-1/2 left-10 text-9xl text-yellow-300/10 font-['Cinzel_Decorative',_cursive] select-none hidden md:block">DECO</div>
       
-      {/* --- Main Content --- */}
-      <div className="relative min-h-[calc(100vh-8rem)] flex items-center justify-center text-center z-10">
-        <div>
-          <h1 className="text-5xl md:text-7xl font-extrabold text-white" style={{ textShadow: '0 0 25px rgba(255,255,255,0.4)' }}>
-            The Spectrum of Style
-          </h1>
-          <p className="max-w-2xl mx-auto mt-6 text-lg md:text-xl text-gray-300">
-            An interactive journey through the history and creativity of web design. Explore foundational principles, modern trends, and avant-garde aesthetics in one place.
-          </p>
-          <p className="relative inline-block mt-4 text-cyan-300 font-mono animate-glitch-subtle" data-text="SELECT A STYLE TO BEGIN">
-            SELECT A STYLE TO BEGIN
-          </p>
-          <div className="mt-10">
-            <Link 
-              to="/flat" 
-              className="inline-block bg-white text-gray-900 font-bold text-lg py-4 px-10 rounded-lg shadow-2xl transform transition-all duration-300 hover:scale-110 hover:bg-yellow-300"
-            >
-              Explore the Showcase
-            </Link>
+      <main>
+        {/* --- Hero Section --- */}
+        <div className="relative min-h-[calc(100vh-8rem)] flex items-center justify-center text-center z-10">
+          <div>
+            <h1 className="text-5xl md:text-7xl font-extrabold text-white" style={{ textShadow: '0 0 25px rgba(255,255,255,0.4)' }}>
+              The Spectrum of Style
+            </h1>
+            <p className="max-w-2xl mx-auto mt-6 text-lg md:text-xl text-gray-300">
+              An interactive journey through the history and creativity of web design. Explore foundational principles, modern trends, and avant-garde aesthetics in one place.
+            </p>
+            <p className="relative inline-block mt-4 text-cyan-300 font-mono animate-glitch-subtle" data-text="SELECT A STYLE TO BEGIN">
+              SELECT A STYLE TO BEGIN
+            </p>
+            <div className="mt-10">
+              <Link 
+                to="/flat" 
+                className="inline-block bg-white text-gray-900 font-bold text-lg py-4 px-10 rounded-lg shadow-2xl transform transition-all duration-300 hover:scale-110 hover:bg-yellow-300"
+              >
+                Explore the Showcase
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+
+        {/* --- Category Section --- */}
+        <div className="relative z-10 max-w-5xl mx-auto pb-20">
+          <h2 className="text-center text-3xl font-bold text-white mb-2" style={{ textShadow: '0 0 15px rgba(255,255,255,0.3)' }}>
+            Or, Jump Directly to a Category
+          </h2>
+          <p className="text-center text-cyan-300 font-mono mb-8">
+            SELECT A COLLECTION TO EXPLORE
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            {DESIGN_STYLE_GROUPS.map((group) => (
+              <Link
+                key={group.name}
+                to={group.path}
+                className="bg-white/10 backdrop-blur-md rounded-xl border border-white/20 p-6 text-center flex items-center justify-center h-32
+                           transition-all duration-300 hover:bg-white/20 hover:border-white/30 transform hover:-translate-y-2"
+              >
+                <span className="text-white font-bold text-lg">{group.name}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </main>
     </div>
   );
 };
